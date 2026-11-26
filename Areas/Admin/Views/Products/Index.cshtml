@@ -1,0 +1,29 @@
+@model BE4_LUUTHANHQUAN.Models.ViewModel.ProductSearchVM
+
+@{
+    ViewBag.Title = "Search Product";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="admin-page-header">
+    <div><span class="admin-eyebrow">KHO HÀNG</span><h1>Quản lý sản phẩm</h1><p>Theo dõi, tìm kiếm và cập nhật danh sách sản phẩm.</p></div>
+    <div class="admin-header-icon">▦</div>
+</section>
+@using (Html.BeginForm("Index", "Products", FormMethod.Get, new { @class = "admin-filter-card" }))
+{
+    <div class="admin-filter-grid">
+        @Html.TextBoxFor(m => m.SearchTerm, new { @class = "form-control", placeholder = "Tên, mô tả hoặc danh mục sản phẩm" })
+        @Html.TextBoxFor(m => m.MinPrice, new { @class = "form-control", placeholder = "Giá tối thiểu", type = "number", min = "0" })
+        @Html.TextBoxFor(m => m.MaxPrice, new { @class = "form-control", placeholder = "Giá tối đa", type = "number", min = "0" })
+        <button type="submit" class="btn btn-primary admin-search-btn">Tìm kiếm</button>
+    </div>
+    <div class="admin-sort-row"><span>Sắp xếp:</span>
+        @Html.ActionLink("Tên A–Z", "Index", new { sortOrder = "name_asc", searchTerm = Model.SearchTerm })
+        @Html.ActionLink("Tên Z–A", "Index", new { sortOrder = "name_desc", searchTerm = Model.SearchTerm })
+        @Html.ActionLink("Giá thấp – cao", "Index", new { sortOrder = "price_asc", searchTerm = Model.SearchTerm })
+        @Html.ActionLink("Giá cao – thấp", "Index", new { sortOrder = "price_desc", searchTerm = Model.SearchTerm })
+    </div>
+}
+<div class="admin-section-heading"><div><span class="admin-eyebrow">DỮ LIỆU</span><h2>Danh sách sản phẩm</h2></div></div>
+@Html.Partial("pvlist", Model)
+

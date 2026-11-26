@@ -1,0 +1,137 @@
+@model BE4_LUUTHANHQUAN.Models.ViewModel.ProductDetailsVM
+
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var detailImagePath = Model.product == null ? null : Model.product.ProductImage;
+    var detailImageUrl = (String.IsNullOrWhiteSpace(detailImagePath)
+        ? Url.Content("~/Content/Images/images.jpg")
+        : ((detailImagePath.StartsWith("http://", StringComparison.OrdinalIgnoreCase) || detailImagePath.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+            ? detailImagePath
+            : Url.Content(detailImagePath.StartsWith("~/", StringComparison.Ordinal) ? detailImagePath : "~/" + detailImagePath.TrimStart('/', '\\').Replace('\\', '/'))));
+}
+
+<style>
+    .pro { padding: 35px 15px; background: #f7f8fa; min-height: 85vh; overflow-x: hidden; }
+    .pro-container { max-width: 1320px; margin: 0 auto; }
+    .pro-section { background: #fff; border: 1px solid #e8ebef; border-radius: 14px; padding: 22px; margin-bottom: 20px; box-shadow: 0 5px 18px rgba(25, 40, 60, .055); }
+    .pro-img-box { display: flex; justify-content: center; align-items: center; min-height: 300px; }
+    .pro-img-box img { max-height: 300px; max-width: 100%; object-fit: contain; border-radius: 7px; transition: transform .25s ease; }
+    .pro-img-box img:hover { transform: scale(1.025); }
+    .pro-title { font-size: 24px; font-weight: 750; color: #202b3c; margin: 0 0 9px; line-height: 1.35; }
+    .pro-sale { font-size: 14px; color: #778292; margin-bottom: 12px; }
+    .pro-price { font-weight: 800; font-size: 27px; color: #d9534f; margin: 13px 0; }
+    .pro-category { font-size: 15px; color: #536071; margin-bottom: 0; }
+    .pro-desc-title { font-size: 17px; font-weight: 750; color: #263448; margin: 0 0 10px; }
+    .pro-desc-content { color: #596575; line-height: 1.75; white-space: pre-line; margin-bottom: 0; overflow-wrap: anywhere; }
+    .order-label { font-size: 15px; font-weight: 700; color: #303b4b; margin-bottom: 7px; display: block; }
+    .btn-add-cart { background: #d9534f; border: 1px solid #d43f3a; color: #fff; font-weight: 700; padding: 11px 16px; font-size: 15px; border-radius: 7px; width: 100%; margin-top: 10px; transition: background .2s ease, transform .2s ease; }
+    .btn-add-cart:hover { background: #c9302c; color: #fff; transform: translateY(-1px); }
+
+    /* Sản phẩm tương tự được bố trí dưới ảnh chính ở cột trái */
+    .related-panel { padding: 18px 15px; }
+    .related-panel .related-title, .sub-product-box h3, .sub-product-box h4 { font-size: 18px; font-weight: 750; color: #263448; margin: 0 0 15px; }
+    .related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
+    .related-card { min-width: 0; border: 1px solid #edf0f3; border-radius: 10px; padding: 10px 8px; text-align: center; background: #fbfcfd; transition: transform .2s ease, box-shadow .2s ease; }
+    .related-card:hover { transform: translateY(-3px); box-shadow: 0 7px 16px rgba(25, 40, 60, .09); background: #fff; }
+    .related-card a { color: inherit; text-decoration: none; }
+    .related-card img { display: block; width: 100%; height: 105px; object-fit: contain; margin: 0 auto 8px; }
+    .related-card h5 { color: #2d394b; font-size: 13px; line-height: 1.4; font-weight: 650; min-height: 36px; margin: 0 0 6px; overflow-wrap: anywhere; }
+    .related-card .related-price { color: #d9534f; font-size: 13px; font-weight: 750; margin: 0; }
+    .related-empty { color: #7b8794; font-size: 14px; margin: 0; }
+    .sub-product-box { padding: 18px 15px; }
+    .sub-product-box ul { list-style: none; padding-left: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+    .sub-product-box li { border: 1px solid #edf0f3; border-radius: 9px; padding: 10px; text-align: center; background: #fbfcfd; }
+    .sub-product-box li:hover { box-shadow: 0 4px 12px rgba(0,0,0,.07); background: #fff; }
+    .sub-product-box img { max-height: 115px !important; max-width: 100px !important; width: auto !important; height: auto !important; object-fit: contain; border-radius: 4px; margin-bottom: 8px; }
+    .detail-column { min-width: 0; }
+    @@media (max-width: 991px) { .pro-container { max-width: 760px; } .pro-img-box { min-height: 260px; } }
+    @@media (max-width: 767px) { .pro { padding: 18px 8px; } .pro-section { padding: 17px; } .pro-img-box img { max-height: 260px; } .related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @@media (max-width: 420px) { .related-grid { grid-template-columns: 1fr 1fr; gap: 8px; } .related-card img { height: 90px; } }
+</style>
+
+<div class="container-fluid pro">
+    <div class="pro-container">
+        <div class="row">
+            @* Cột trái: Ảnh sản phẩm chính và sản phẩm tương tự *@
+            <div class="col-md-4 detail-column">
+                <div class="pro-section pro-img-box">
+                    <img src="@detailImageUrl" alt="@Model.product.ProductName" onerror="this.onerror=null;this.src='@Url.Content("~/Content/Images/images.jpg")';" />
+                </div>
+
+                <div class="pro-section related-panel">
+                    @Html.Partial("_PVRelatedProduct", Model)
+                </div>
+            </div>
+
+            @* Cột giữa: Thông tin chi tiết sản phẩm *@
+            <div class="col-md-5 detail-column">
+                <div class="pro-section">
+                    <h2 class="pro-title">@Html.DisplayFor(model => model.product.ProductName)</h2>
+                    <p class="pro-sale">Đã bán: <strong>@Model.product.OrderDetails.Count</strong></p>
+                    <p class="pro-price">@Model.product.ProductPrice.ToString("N0") đ</p>
+                    <p class="pro-category">Tủ sách: <strong>@Model.product.Category.CategoryName</strong></p>
+                    <p class="pro-category mt-2">Số lượng còn trong kho: <strong class="@(Model.product.QuantityInStock > 0 ? "text-success" : "text-danger")">@Model.product.QuantityInStock</strong></p>
+                    <hr />
+                    <h5 class="pro-desc-title">Mô tả sản phẩm</h5>
+                    <p class="pro-desc-content">@Model.product.ProductDescription</p>
+                </div>
+            </div>
+
+            @* Cột phải: Đặt hàng và sản phẩm bán chạy *@
+            <div class="col-md-3 detail-column">
+                <div class="pro-section">
+                    @using (Html.BeginForm("AddToCart", "Cart", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("id", Model.product.ProductID)
+                        <div class="form-group">
+                            <label class="order-label" for="qtyInput">Số lượng</label>
+                            @Html.TextBoxFor(model => model.quantity, new
+                            {
+                                @id = "qtyInput", @class = "form-control", @type = "number",
+                                @min = 1, @max = Math.Max(1, Model.product.QuantityInStock),
+                                @Value = (Model.quantity > 0 ? Model.quantity : 1),
+                                @disabled = (Model.product.QuantityInStock <= 0 ? "disabled" : null)
+                            })
+                        </div>
+                        <div class="form-group" style="margin-top: 16px;">
+                            <label class="order-label">Tạm tính</label>
+                            <p id="tempTotal" class="pro-price" style="font-size: 21px; margin: 4px 0;">@Model.product.ProductPrice.ToString("N0") đ</p>
+                        </div>
+                        if (Model.product.QuantityInStock > 0)
+                        {
+                            <button type="submit" class="btn btn-add-cart">Thêm vào giỏ hàng</button>
+                        }
+                        else
+                        {
+                            <button type="button" class="btn btn-secondary w-100 mt-2" disabled>Hết hàng</button>
+                        }
+                    }
+                </div>
+
+                <div class="pro-section sub-product-box">
+                    @Html.Partial("_PVTopProduct", Model)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var qtyInput = document.getElementById("qtyInput");
+        var tempTotal = document.getElementById("tempTotal");
+        var unitPrice = @Model.product.ProductPrice;
+        if (qtyInput && tempTotal) {
+            qtyInput.addEventListener("input", function () {
+                var qty = parseInt(this.value) || 1;
+                if (qty < 1) qty = 1;
+                var maxStock = @Model.product.QuantityInStock;
+                if (qty > maxStock) qty = maxStock > 0 ? maxStock : 1;
+                tempTotal.innerText = (qty * unitPrice).toLocaleString("vi-VN") + " đ";
+            });
+        }
+    });
+</script>

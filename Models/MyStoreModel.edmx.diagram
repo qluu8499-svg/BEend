@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="7df0bef21a47476883508d4a3654e5cd" Name="Diagram1" ZoomLevel="83">
+        <EntityTypeShape EntityType="BE4_LUUTHANHQUAN.Models.Category" Width="1.5" PointX="0.75" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BE4_LUUTHANHQUAN.Models.Customer" Width="1.5" PointX="3.5" PointY="4.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BE4_LUUTHANHQUAN.Models.Order" Width="1.5" PointX="5.375" PointY="4.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BE4_LUUTHANHQUAN.Models.OrderDetail" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="BE4_LUUTHANHQUAN.Models.Product" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="BE4_LUUTHANHQUAN.Models.sysdiagram" Width="1.5" PointX="7.375" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BE4_LUUTHANHQUAN.Models.User" Width="1.5" PointX="1.25" PointY="4.75" IsExpanded="true" />
+        <AssociationConnector Association="BE4_LUUTHANHQUAN.Models.FK_Pro_Category" ManuallyRouted="false" />
+        <AssociationConnector Association="BE4_LUUTHANHQUAN.Models.FK__Order__CustomerI__5441852A" ManuallyRouted="false" />
+        <AssociationConnector Association="BE4_LUUTHANHQUAN.Models.FK_User_Customer" ManuallyRouted="false" />
+        <AssociationConnector Association="BE4_LUUTHANHQUAN.Models.FK__OrderDeta__Order__5812160E" ManuallyRouted="false" />
+        <AssociationConnector Association="BE4_LUUTHANHQUAN.Models.FK__OrderDeta__Produ__571DF1D5" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

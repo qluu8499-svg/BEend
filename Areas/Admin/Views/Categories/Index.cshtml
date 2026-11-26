@@ -1,0 +1,33 @@
+@model IEnumerable<BE4_LUUTHANHQUAN.Models.Category>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="admin-page-header">
+    <div><span class="admin-eyebrow">PHÂN LOẠI</span><h1>Danh mục sản phẩm</h1><p>Quản lý các nhóm danh mục và số lượng sản phẩm tương ứng.</p></div>
+    <div class="admin-header-icon">▤</div>
+</section>
+<div class="admin-section-heading"><div><span class="admin-eyebrow">DỮ LIỆU</span><h2>Tất cả danh mục</h2></div><span class="admin-count">@(Model == null ? 0 : Model.Count()) danh mục</span></div>
+<div class="table-responsive admin-table-wrap">
+<table class="table admin-table align-middle mb-0">
+    <thead><tr><th>Tên danh mục</th><th>Số sản phẩm</th><th class="admin-actions-col">Thao tác</th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td><span class="admin-category-mark">@(String.IsNullOrEmpty(item.CategoryName) ? "?" : item.CategoryName.Substring(0, 1).ToUpper())</span><strong>@Html.DisplayFor(modelItem => item.CategoryName)</strong></td>
+            <td><span class="admin-count-pill">@(item.Products == null ? 0 : item.Products.Count)</span></td>
+            <td class="admin-actions">
+                @Html.ActionLink("Cập nhật", "Edit", new { id = item.CategoryID }, new { @class = "btn btn-sm btn-outline-primary" })
+                @Html.ActionLink("Chi tiết", "Details", new { id = item.CategoryID }, new { @class = "btn btn-sm btn-light" })
+                @Html.ActionLink("Xóa", "Delete", new { id = item.CategoryID }, new { @class = "btn btn-sm btn-outline-danger" })
+            </td>
+        </tr>
+    }
+    @if (Model == null || !Model.Any()) { <tr><td colspan="3" class="text-center admin-empty">Chưa có danh mục nào.</td></tr> }
+    </tbody>
+</table>
+</div>
+<div class="admin-bottom-actions">@Html.ActionLink("＋ Thêm danh mục", "Create", null, new { @class = "btn btn-primary admin-primary-btn" })</div>

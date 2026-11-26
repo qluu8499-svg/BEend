@@ -1,0 +1,14 @@
+﻿HUONG DAN SUA LOI dbo.InventoryTransaction
+
+Loi xuat hien vi website dang ket noi database MyStore nhung database do chua co bang dbo.InventoryTransaction.
+
+1. Mo SQL Server Management Studio.
+2. Ket noi server: localhost\SQLExpress, Windows Authentication.
+3. Mo file DATABASE_FIX_INVENTORY_TRANSACTION.sql trong thu muc goc.
+4. Bam Execute (F5). O ket qua cuoi cung phai hien:
+   CurrentDatabase = MyStore
+   Result = OK - Da co bang lich su ton kho
+5. Chay lai website, vao Admin > Tong quan > Quan ly ton kho.
+
+Luu y: Khong chay script tren database khac. Web.config cua project dang dung:
+Data Source=localhost\SQLExpress; Initial Catalog=MyStore; Integrated Security=True.

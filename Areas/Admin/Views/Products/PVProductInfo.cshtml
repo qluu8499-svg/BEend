@@ -1,0 +1,40 @@
+﻿@model BE4_LUUTHANHQUAN.Models.Product
+<head>
+    <style>
+        img {
+            height: 250px;
+            max-width: 250px;
+        }
+    </style>
+</head>
+
+@{
+    var adminDetailImagePath = Model.ProductImage;
+    var adminDetailImageUrl = (String.IsNullOrWhiteSpace(adminDetailImagePath)
+        ? Url.Content("~/Content/Images/images.jpg")
+        : ((adminDetailImagePath.StartsWith("http://", StringComparison.OrdinalIgnoreCase) || adminDetailImagePath.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+            ? adminDetailImagePath
+            : Url.Content(adminDetailImagePath.StartsWith("~/", StringComparison.Ordinal) ? adminDetailImagePath : "~/" + adminDetailImagePath.TrimStart('/', '\\').Replace('\\', '/'))));
+}
+<div class="container-fluid">
+    <div class="div-horizontal bg-info">
+        <div class="col-md-3">
+            <img src="@adminDetailImageUrl" alt="@Model.ProductName" onerror="this.onerror=null;this.src='@Url.Content("~/Content/Images/images.jpg")';" />
+        </div>
+        <div class="col-md-9 bg-info">
+            <dl>
+                <dt> Tên sản phẩm </dt>
+                <dd> @Html.DisplayFor(model => model.ProductName) </dd>
+
+                <dt> Mô tả </dt>
+                <dd> @Html.DisplayFor(model => model.ProductDescription) </dd>
+
+                <dt> Đơn giá </dt>
+                <dd> @Html.DisplayFor(model => model.ProductPrice) </dd>
+
+                <dt> Danh mục </dt>
+                <dd> @Html.DisplayFor(model => model.Category.CategoryName) </dd>
+            </dl>
+        </div>
+    </div>
+</div>

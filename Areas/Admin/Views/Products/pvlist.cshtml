@@ -1,0 +1,60 @@
+﻿@model BE4_LUUTHANHQUAN.Models.ViewModel.ProductSearchVM
+@using PagedList.Mvc;
+
+<!-- Hiển thị danh sách sản phẩm -->
+@if (Model.Products != null && Model.Products.Any())
+{
+    
+
+    <div class="table-responsive admin-table-wrap"><table class="table admin-table align-middle mb-0">
+        <thead>
+            <tr>
+                <th>Hình ảnh</th>
+                <th>Tên sản phẩm</th>
+                <th>Đơn giá</th>
+                <th>Danh mục</th>
+                <th>Tồn kho</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model.Products)
+            {
+                <tr>
+                    <td><img class="admin-product-thumb" src="@(String.IsNullOrWhiteSpace(product.ProductImage) ? Url.Content("~/Content/Images/images.jpg") : ((product.ProductImage.StartsWith("http://", StringComparison.OrdinalIgnoreCase) || product.ProductImage.StartsWith("https://", StringComparison.OrdinalIgnoreCase)) ? product.ProductImage : Url.Content(product.ProductImage.StartsWith("~/", StringComparison.Ordinal) ? product.ProductImage : "~/" + product.ProductImage.TrimStart('/', '\\').Replace('\\', '/'))))" alt="@product.ProductName" onerror="this.onerror=null;this.src='@Url.Content("~/Content/Images/images.jpg")';" /></td>
+                    <td> @Html.DisplayFor(modelItem => product.ProductName) </td>
+                    <td> @Html.DisplayFor(modelItem => product.ProductPrice) </td>
+                    <td> @Html.DisplayFor(modelItem => product.Category.CategoryName) </td>
+                    <td><strong>@product.QuantityInStock</strong> @if (product.QuantityInStock <= 5) { <span class="badge bg-danger">Sắp hết</span> }</td>
+                    <td>
+                        @Html.ActionLink("Sửa", "Edit", new { id = product.ProductID }, new { @class = "btn btn-sm btn-outline-primary" })
+                        @Html.ActionLink("Chi tiết", "Details", new { id = product.ProductID }, new { @class = "btn btn-sm btn-light" })
+                        @Html.ActionLink("Xóa", "Delete", new { id = product.ProductID }, new { @class = "btn btn-sm btn-outline-danger" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table></div>
+
+    <!-- Hiển thị phân trang -->
+<div class="text-center">
+    @Html.PagedListPager(Model.Products, page => Url.Action("Index", new
+    {
+        page,
+        sortOrder = Request.QueryString["sortOrder"],
+        searchTerm = Model.SearchTerm,
+        minPrice = Model.MinPrice,
+        maxPrice = Model.MaxPrice
+    }), new PagedListRenderOptions
+    {
+        Display = PagedListDisplayMode.IfNeeded,
+        ContainerDivClasses = new[] { "pagination-container" }
+    })
+</div>
+}
+else
+{
+    <div class="admin-empty">Không tìm được sản phẩm nào phù hợp.</div>
+}
+
+<div class="admin-bottom-actions">@Html.ActionLink("＋ Thêm sản phẩm", "Create", null, new { @class = "btn btn-primary admin-primary-btn" })</div>

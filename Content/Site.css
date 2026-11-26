@@ -1,0 +1,142 @@
+﻿html { font-size: 16px; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #263238;
+    background: #f7f8fa;
+}
+.page-content { flex: 1; padding-top: 22px; padding-bottom: 36px; }
+.navbar-brand { letter-spacing: .3px; }
+.navbar .nav-link { padding-left:  .9rem; padding-right: .9rem; }
+
+input, select, textarea { max-width: 100%; }
+.validation-summary-errors, .field-validation-error { color: #b02a37; }
+@media (max-width: 575.98px) {
+    .account-nav { padding: 10px 0; }
+    .site-footer .container { flex-direction: column; }
+}
+
+
+
+.site-footer {
+    margin-top: 36px;
+    width: 100%;
+    color: #e8edf5;
+    background: #202938;
+    font-size: 14px;
+}
+
+    /* Bố cục 3 cột */
+    .site-footer .footer-main {
+        display: grid;
+        grid-template-columns: 1.15fr 1.25fr .85fr;
+        gap: 35px;
+        padding-top: 30px;
+        padding-bottom: 25px;
+    }
+
+    /* Tiêu đề */
+    .site-footer .footer-column h3,
+    .site-footer .footer-column h4 {
+        color: #55c5f2;
+        font-size: 19px;
+        font-weight: 700;
+        margin: 0 0 14px;
+    }
+
+    /* Nội dung */
+    .site-footer .footer-column p {
+        margin: 0 0 9px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+    }
+
+    /* Icon */
+    .site-footer .footer-icon {
+        display: inline-block;
+        width: 22px;
+        color: #55c5f2;
+        font-weight: bold;
+    }
+
+    /* Liên kết */
+    .site-footer a {
+        color: #e8edf5;
+        text-decoration: none;
+        transition: .2s ease;
+    }
+
+        .site-footer a:hover {
+            color: #55c5f2;
+            text-decoration: underline;
+        }
+
+    /* Danh sách theo dõi */
+    .site-footer .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+        .site-footer .footer-links li {
+            margin-bottom: 9px;
+        }
+
+    /* Icon mạng xã hội */
+    .site-footer .footer-social li {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+    }
+
+    .site-footer .footer-social-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 19px;
+        height: 19px;
+        border-radius: 4px;
+        color: #202938;
+        background: #55c5f2;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    /* Hotline */
+    .site-footer a[href^="tel:"] {
+        white-space: nowrap;
+    }
+
+    /* Copyright */
+    .site-footer .footer-bottom {
+        border-top: 1px solid rgba(255,255,255,.09);
+        background: rgba(0,0,0,.08);
+    }
+
+        .site-footer .footer-bottom .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            padding-top: 16px;
+            padding-bottom: 16px;
+            color: #aeb9c8;
+            font-size: 13px;
+        }
+
+/* Responsive */
+@media (max-width: 767.98px) {
+    .site-footer .footer-main {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 25px 20px;
+    }
+
+    .site-footer .footer-bottom .container {
+        flex-direction: column;
+        text-align: center;
+    }
+}

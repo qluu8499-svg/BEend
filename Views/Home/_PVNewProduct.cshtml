@@ -1,0 +1,31 @@
+@model BE4_LUUTHANHQUAN.Models.ViewModel.HomeProductVM
+@using PagedList.Mvc
+@if (Model.NewProducts != null && Model.NewProducts.Any())
+{
+    <section class="product-section container-fluid">
+        <h2 class="section-title">Sản phẩm mới</h2>
+        <div class="product-grid">
+            @foreach (var product in Model.NewProducts)
+            {
+                <article class="product-card">
+                    <a class="product-image" href="@Url.Action("ProductDetails", "Home", new { id = product.ProductID })">
+                        <img src="@(String.IsNullOrWhiteSpace(product.ProductImage) ? Url.Content("~/Content/Images/images.jpg") : ((product.ProductImage.StartsWith("http://", StringComparison.OrdinalIgnoreCase) || product.ProductImage.StartsWith("https://", StringComparison.OrdinalIgnoreCase)) ? product.ProductImage : Url.Content(product.ProductImage.StartsWith("~/", StringComparison.Ordinal) ? product.ProductImage : "~/" + product.ProductImage.TrimStart('/', '\\').Replace('\\', '/'))))" alt="@product.ProductName" loading="lazy" onerror="this.onerror=null;this.src='@Url.Content("~/Content/Images/images.jpg")';" />
+                    </a>
+                    <div class="product-info">
+                        <div class="product-price">@product.ProductPrice.ToString("N0") đ</div>
+                        <a class="product-name" href="@Url.Action("ProductDetails", "Home", new { id = product.ProductID })">@product.ProductName</a>
+                        <div class="product-meta">Đã bán: @(product.OrderDetails == null ? 0 : product.OrderDetails.Count)</div>
+                        <div class="product-meta @(product.QuantityInStock > 0 ? "text-success" : "text-danger")">Còn hàng: @product.QuantityInStock</div>
+                    </div>
+                </article>
+            }
+        </div>
+        <div class="pagination-container">
+            @Html.PagedListPager(Model.NewProducts, page => Url.Action("Index", new { page, searchTerm = Model.SearchTerm }))
+        </div>
+    </section>
+}
+else
+{
+    <div class="container"><p class="alert alert-info">Không tìm thấy sản phẩm phù hợp.</p></div>
+}

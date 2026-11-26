@@ -1,0 +1,34 @@
+@model BE4_LUUTHANHQUAN.Models.ViewModel.ProductDetailsVM
+
+@if (Model.RelatedProducts != null && Model.RelatedProducts.Any())
+{
+    <section class="related-products">
+        <h4 class="related-title">Sản phẩm tương tự</h4>
+        <ul class="related-grid">
+            @foreach (var product in Model.RelatedProducts)
+            {
+                var imagePath = product.ProductImage;
+                var imageUrl = String.IsNullOrWhiteSpace(imagePath)
+                    ? Url.Content("~/Content/Images/images.jpg")
+                    : ((imagePath.StartsWith("http://", StringComparison.OrdinalIgnoreCase) || imagePath.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+                        ? imagePath
+                        : Url.Content(imagePath.StartsWith("~/", StringComparison.Ordinal) ? imagePath : "~/" + imagePath.TrimStart('/', '\\').Replace('\\', '/')));
+                <li class="related-card">
+                    <a href="@Url.Action("ProductDetails", "Home", new { id = product.ProductID })">
+                        <img src="@imageUrl" alt="@product.ProductName" loading="lazy" onerror="this.onerror=null;this.src='@Url.Content("~/Content/Images/images.jpg")';" />
+                        <h5>@product.ProductName</h5>
+                    </a>
+                    <p class="related-price">@product.ProductPrice.ToString("N0") đ</p>
+                    <p class="small mb-0 @(product.QuantityInStock > 0 ? "text-success" : "text-danger")">Còn hàng: @product.QuantityInStock</p>
+                </li>
+            }
+        </ul>
+    </section>
+}
+else
+{
+    <section class="related-products">
+        <h4 class="related-title">Sản phẩm tương tự</h4>
+        <p class="related-empty">Hiện chưa có sản phẩm cùng danh mục.</p>
+    </section>
+}

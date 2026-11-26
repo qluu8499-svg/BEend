@@ -1,0 +1,16 @@
+HUONG DAN CAI DAT CHUC NANG QUAN LY TON KHO
+
+1. SAO LUU DATABASE MyStore truoc khi cap nhat.
+2. Mo SQL Server Management Studio, chon dung database MyStore dang duoc khai bao trong Web.config.
+3. Mo va chay toan bo file DATABASE_ADD_INVENTORY.sql. Script tao/bosung cot ton kho va bang InventoryTransaction.
+4. Mo solution BE4_LUUTHANHQUAN.sln bang Visual Studio, Build Solution va chay website.
+5. Dang nhap tai khoan Admin, vao menu Quan ly ton kho. Tai day co the nhap kho, xuat kho, xem ton kho va lich su. San pham co ton <= 5 duoc canh bao.
+   LUU Y VE GIAO DIEN: Muc Quan ly ton kho chi nam trong Areas/Admin (menu quan tri) va chi tai khoan Admin co quyen moi truy cap duoc. Khong hien thi chuc nang quan ly kho o giao dien khach hang. Khach hang chi xem duoc so luong con lai tren trang danh sach/chi tiet san pham.
+6. Khi Admin chuyen don hang sang Dang xu ly / Dang van chuyen / Dang giao / Da giao, he thong kiem tra so luong va tru kho mot lan cho don hang. Neu khong du hang, trang thai khong duoc cap nhat va hien loi.
+7. Giao dien khach hang doc QuantityInStock hien tai; gio hang va checkout kiem tra lai ton kho truoc khi tao don.
+
+LUU Y
+- He thong su dung dbo.Product.QuantityInStock lam cot ton kho chinh; QuantitySold tang khi don duoc xac nhan.
+- InventoryTransaction luu nhap/xuat thu cong va xuat kho tu dong theo don hang.
+- Neu SQL Server bao loi khong tim thay bang/cot Product, hay kiem tra lai database dang ket noi trong Web.config va chay script tren dung database.
+- Chuc nang nay duoc bo sung tren source hien tai; can chay script SQL truoc khi su dung man Quan ly ton kho.
